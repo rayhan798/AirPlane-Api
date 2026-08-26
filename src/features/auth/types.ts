@@ -1,10 +1,13 @@
-export type UserRole = "customer" | "provider" | "admin";
+export type UserRole = "passenger" | "customer" | "provider" | "admin";
 
 export interface User {
-  id: string;
-  name: string;
+  id: number;
+  full_name: string;
   email: string;
   role: UserRole;
+  is_active?: boolean;
+  profile_picture?: string | null;
+  created_at?: string;
 }
 
 export interface LoginPayload {
@@ -13,12 +16,13 @@ export interface LoginPayload {
 }
 
 export interface RegisterPayload {
-  name: string;
+  full_name: string;
   email: string;
   password: string;
 }
 
 export interface AuthResponse {
   user: User;
-  token: string;
+  access_token: string;
+  token_type?: string;
 }

@@ -1,7 +1,7 @@
 import { getToken } from "./auth";
 
 const API_URL =
-  (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api").replace(/\/$/, "");
+  (process.env.NEXT_PUBLIC_API_URL || "https://airplane.ictbangladesh.bd/api/v1").replace(/\/$/, "");
 
 interface FetchOptions extends RequestInit {
   token?: string;
@@ -18,7 +18,7 @@ export async function apiFetch<T>(
   const res = await fetch(`${API_URL}${endpoint}`, {
     ...rest,
 
-    credentials: "include",
+    credentials: "omit",
 
     headers: {
       "Content-Type": "application/json",
@@ -33,7 +33,10 @@ export async function apiFetch<T>(
     if (res.status === 401 && typeof window !== "undefined") {
     }
 
-    throw new Error(error?.message || "Something went wrong with the API");
+    const detail = Array.isArray(error?.detail)
+      ? error.detail.map((item: { msg?: string }) => item.msg).filter(Boolean).join(", ")
+      : error?.detail;
+    throw new Error(detail || error?.message || `API request failed (${res.status})`);
   }
 
   return res.json();

@@ -14,10 +14,13 @@ export function middleware(request: NextRequest) {
   }
 
   const sessionToken =
+    request.cookies.get("airplane_token")?.value ||
     request.cookies.get("__Secure-better-auth.session_token")?.value ||
     request.cookies.get("better-auth.session_token")?.value;
   
-  const rawRole = request.cookies.get("user_role")?.value;
+  const rawRole =
+    request.cookies.get("airplane_role")?.value ||
+    request.cookies.get("user_role")?.value;
   const userRole = rawRole?.toUpperCase() as Role | undefined;
 
   const isAuthenticated = Boolean(sessionToken);
@@ -29,11 +32,12 @@ export function middleware(request: NextRequest) {
     pathname.startsWith("/checkout") || 
     pathname.startsWith("/orders") || 
     pathname.startsWith("/profile");
+  const isFlightsPath = pathname.startsWith("/flights");
 
   const isAuthPage = pathname === "/login" || pathname === "/register";
 
   if (!isAuthenticated) {
-    if (isAdminPath || isProviderPath || isCustomerPrivatePath) {
+    if (isAdminPath || isProviderPath || isCustomerPrivatePath || isFlightsPath) {
       const loginUrl = new URL("/login", request.url);
       loginUrl.searchParams.set("callbackUrl", pathname);
       return NextResponse.redirect(loginUrl);

@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { login, register } from "./service";
-import { AuthResponse, LoginPayload, RegisterPayload } from "./types";
+import { AuthResponse, LoginPayload, RegisterPayload, User } from "./types";
 
 export function useLogin() {
   return useMutation<AuthResponse, Error, LoginPayload>({
@@ -9,7 +9,7 @@ export function useLogin() {
 }
 
 export function useRegister() {
-  return useMutation<AuthResponse, Error, RegisterPayload>({
+  return useMutation<User, Error, RegisterPayload>({
     mutationFn: register,
   });
 }
