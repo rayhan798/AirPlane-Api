@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { AlertTriangle, RefreshCcw, Home } from "lucide-react";
+import { AlertTriangle, RefreshCcw, Home, Rocket } from "lucide-react";
 import Link from "next/link";
 
 export default function Error({
@@ -17,18 +17,13 @@ export default function Error({
     console.error("Application Error:", error);
   }, [error]);
 
-  const handleReset = () => {
-    reset();
-  };
-
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 px-4 overflow-hidden relative">
+    <div className="min-h-screen w-full bg-[#f8f9fa] flex flex-col items-center justify-center p-6 md:p-10 font-sans relative overflow-hidden">
       
-      <div className="absolute top-0 left-0 w-full h-full pointer-events-none -z-10 opacity-30">
-        <div className="absolute top-1/4 left-10 w-24 h-24 bg-orange-200 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-10 w-32 h-32 bg-blue-200 rounded-full blur-3xl" />
-      </div>
+      {/* Background Decorative Glow */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 bg-indigo-100 rounded-full blur-3xl pointer-events-none opacity-60" />
 
+      {/* Animated Icon Container */}
       <motion.div
         initial={{ scale: 0, rotate: -180 }}
         animate={{ scale: 1, rotate: 0 }}
@@ -38,78 +33,81 @@ export default function Error({
           damping: 20,
           delay: 0.1 
         }}
-        className="relative mb-8"
+        className="relative mb-6"
       >
-        <div className="h-32 w-32 bg-orange-100 rounded-full flex items-center justify-center shadow-2xl shadow-orange-200 border-4 border-white">
-          <AlertTriangle className="h-16 w-16 text-orange-600" />
+        <div className="h-28 w-28 bg-white border border-gray-200/80 rounded-[36px] flex items-center justify-center shadow-xl relative z-10">
+          <AlertTriangle className="h-12 w-12 text-[#5f3df0]" />
         </div>
         
+        {/* Floating Rocket Badge */}
         <motion.div
-          animate={{ y: [0, -10, 0] }}
+          animate={{ y: [0, -8, 0] }}
           transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -top-2 -right-2 bg-white p-2 rounded-full shadow-md text-xl"
+          className="absolute -top-3 -right-3 bg-[#5f3df0] text-white p-2.5 rounded-full shadow-lg z-20 flex items-center justify-center"
         >
-          🍕
-        </motion.div>
-        <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -bottom-2 -left-2 bg-white p-2 rounded-full shadow-md text-xl"
-        >
-          🍔
+          <Rocket className="h-4 w-4" />
         </motion.div>
       </motion.div>
 
+      {/* Error Message Text */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.3 }}
-        className="text-center space-y-4 max-w-md"
+        className="text-center space-y-2 max-w-md relative z-10"
       >
-        <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
-          Oops! Something went wrong.
+        <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+          Oops! Something went wrong
         </h2>
-        <p className="text-slate-500 text-lg leading-relaxed">
-          Don&apos;t worry, it&apos;s likely a temporary glitch. Our chefs are working hard to fix it! 👨‍🍳
+        <p className="text-sm sm:text-base text-gray-500 leading-relaxed">
+          Don&apos;t worry, it&apos;s likely a temporary glitch. Our system is working hard to fix it!
         </p>
         
         {error.digest && (
-          <p className="text-[10px] text-slate-300 font-mono mt-2 uppercase tracking-widest">
+          <p className="text-[11px] text-gray-400 font-mono mt-3 uppercase tracking-wider bg-white py-1 px-3 rounded-full inline-block border border-gray-200/60 shadow-sm">
             Error ID: {error.digest}
           </p>
         )}
       </motion.div>
 
+      {/* Action Buttons */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 0.6 }}
-        className="flex flex-col sm:flex-row gap-4 mt-10"
+        transition={{ delay: 0.5 }}
+        className="flex flex-col sm:flex-row gap-3 mt-8 w-full max-w-sm relative z-10"
       >
         <Button
-          onClick={handleReset}
-          size="lg"
-          className="bg-orange-600 hover:bg-orange-700 text-white rounded-2xl px-8 h-12 shadow-lg shadow-orange-200 transition-all hover:scale-105 active:scale-95 flex items-center gap-2"
+          onClick={() => reset()}
+          className="w-full bg-[#0d0f17] hover:bg-black text-white font-medium py-3.5 h-auto rounded-full shadow-md transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer text-sm"
         >
-          <RefreshCcw className="h-4 w-4" /> Try Again
+          <RefreshCcw className="h-4 w-4" />
+          <span>Try Again</span>
         </Button>
 
         <Button
           variant="outline"
-          size="lg"
           asChild
-          className="rounded-2xl px-8 h-12 border-slate-200 hover:bg-slate-100 flex items-center gap-2 transition-all hover:scale-105 active:scale-95"
+          className="w-full h-11 rounded-full border-gray-200 bg-white hover:bg-gray-50 text-slate-700 font-medium flex items-center justify-center gap-2 transition-all shadow-sm cursor-pointer text-sm"
         >
           <Link href="/">
-            <Home className="h-4 w-4" /> Back to Home
+            <Home className="h-4 w-4" />
+            <span>Back to Home</span>
           </Link>
         </Button>
       </motion.div>
 
+      {/* Development Mode Error Stack Details */}
       {process.env.NODE_ENV === 'development' && (
-        <div className="mt-12 p-4 bg-red-50 border border-red-100 rounded-lg max-w-2xl overflow-auto">
-          <p className="text-red-600 text-xs font-mono">{error.message}</p>
-        </div>
+        <motion.div 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.7 }}
+          className="mt-10 p-4 bg-white border border-red-100 rounded-2xl max-w-xl w-full overflow-auto shadow-sm relative z-10"
+        >
+          <p className="text-xs font-semibold text-red-600 mb-1 uppercase tracking-wider">Development Error Details:</p>
+          <p className="text-red-500 text-xs font-mono break-all">{error.message}</p>
+        </motion.div>
       )}
     </div>
   );

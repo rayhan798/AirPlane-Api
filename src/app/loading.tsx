@@ -1,15 +1,15 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { UtensilsCrossed } from "lucide-react";
+import { Cpu } from "lucide-react";
 
 export default function Loading() {
   return (
     <div 
-      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white/90 backdrop-blur-sm"
+      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-white/90 backdrop-blur-sm font-sans"
       role="alert" 
       aria-busy="true" 
-      aria-label="Loading FoodHub content"
+      aria-label="Loading toxci content"
     >
       {/* 1. Logo Animation with Glow */}
       <motion.div
@@ -27,10 +27,10 @@ export default function Loading() {
         className="relative flex items-center justify-center"
       >
         {/* Background Glow Effect */}
-        <div className="absolute h-28 w-28 bg-orange-400 rounded-full blur-[40px] opacity-20 animate-pulse" />
+        <div className="absolute h-28 w-28 bg-[#5f3df0] rounded-full blur-[40px] opacity-20 animate-pulse" />
         
-        <div className="relative bg-orange-600 p-5 rounded-[2rem] shadow-2xl shadow-orange-200 border-4 border-white">
-          <UtensilsCrossed className="h-12 w-12 text-white" />
+        <div className="relative bg-[#5f3df0] p-5 rounded-[2rem] shadow-2xl shadow-indigo-200 border-4 border-white">
+          <Cpu className="h-12 w-12 text-white" />
         </div>
       </motion.div>
 
@@ -41,8 +41,8 @@ export default function Loading() {
         transition={{ delay: 0.2 }}
         className="mt-8 flex flex-col items-center"
       >
-        <h1 className="text-3xl font-black tracking-tighter text-slate-900">
-          Food<span className="text-orange-600">Hub</span>
+        <h1 className="text-3xl font-black tracking-tight text-slate-900">
+          tox<span className="text-[#5f3df0]">ci</span>
         </h1>
         
         {/* Dots Loading Animation */}
@@ -59,7 +59,7 @@ export default function Loading() {
                 repeat: Infinity,
                 delay: dot * 0.2,
               }}
-              className="h-2 w-2 bg-orange-600 rounded-full"
+              className="h-2 w-2 bg-[#5f3df0] rounded-full"
             />
           ))}
         </div>
@@ -71,7 +71,7 @@ export default function Loading() {
         transition={{ duration: 2.5, repeat: Infinity }}
         className="mt-6 text-sm font-semibold text-slate-500 uppercase tracking-widest"
       >
-        Preparing your experience...
+        Preparing your workspace...
       </motion.p>
       
       {/* 4. Elegant Progress Bar */}
@@ -84,11 +84,11 @@ export default function Loading() {
             repeat: Infinity, 
             ease: "easeInOut" 
           }}
-          className="absolute h-full w-1/2 bg-gradient-to-r from-transparent via-orange-500 to-transparent"
+          className="absolute h-full w-1/2 bg-gradient-to-r from-transparent via-[#5f3df0] to-transparent"
         />
       </div>
 
-      {/* 5. Helpful Tip (Optional but good for UX) */}
+      {/* 5. Helpful Tip */}
       <motion.p 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}

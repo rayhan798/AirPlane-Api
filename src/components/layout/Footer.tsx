@@ -1,135 +1,127 @@
-import Link from "next/link";
-import {
-  UtensilsCrossed,
-  Facebook,
-  Instagram,
-  Github,
-  Heart,
-} from "lucide-react";
+"use client";
 
-const Footer = () => {
+import React from "react";
+import Link from "next/link";
+import { Phone, Mail, Facebook, Twitter, Linkedin } from "lucide-react";
+
+export default function Footer() {
   return (
-    <footer className="bg-slate-50 border-t border-slate-200">
-      <div className="container mx-auto px-4 py-8 md:py-10">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center md:text-left">
+    <footer className="relative w-full bg-[#f6f6f9] text-slate-800 font-sans pt-16 pb-8 overflow-hidden select-none">
+      
+      {/* 3D Floor Perspective Grid Effect */}
+      <div 
+        className="absolute bottom-0 left-0 right-0 h-40 opacity-40 pointer-events-none"
+        style={{
+          backgroundImage: `
+            linear-gradient(to right, rgba(0, 0, 0, 0.08) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(0, 0, 0, 0.08) 1px, transparent 1px)
+          `,
+          backgroundSize: "40px 24px",
+          transform: "perspective(300px) rotateX(60deg)",
+          transformOrigin: "bottom center"
+        }}
+      />
+
+      <div className="max-w-[1240px] w-full mx-auto px-6 md:px-12 relative z-1">
+        {/* Main Footer Content */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-16">
           
-          {/* Column 1: Brand & About */}
-          <div className="col-span-1 space-y-3 flex flex-col items-center md:items-start">
-            <Link href="/" className="flex items-center space-x-2 group">
-              <div className="bg-orange-600 p-1.5 rounded-lg group-hover:rotate-12 transition-transform shadow-sm">
-                <UtensilsCrossed className="h-5 w-5 text-white" />
+          {/* Brand & Contact Info Column */}
+          <div className="lg:col-span-4 flex flex-col justify-start">
+            {/* Logo */}
+            <Link href="/" className="flex items-center gap-2 mb-5 w-fit">
+              <div className="w-7 h-7 bg-[#5c46ff] rounded-full flex items-center justify-center text-white">
+                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                </svg>
               </div>
-              <span className="text-xl font-bold tracking-tight text-slate-900">
-                Food<span className="text-orange-600">Hub</span>
+              <span className="text-2xl font-bold tracking-tight text-slate-900">
+                toxci
               </span>
             </Link>
-            <p className="text-sm text-slate-600 leading-relaxed max-w-xs">
-              Delicious meals from local providers, delivered fresh to your doorstep.
+
+            {/* Subtitle */}
+            <p className="text-[14px] text-gray-600 leading-relaxed max-w-[260px] mb-6">
+              Bring your website idea to life by guided SaaS assistance
             </p>
-          </div>
 
-          {/* Column 2: Quick Links */}
-          <div className="flex flex-col items-center md:items-start">
-            <h3 className="font-semibold text-slate-900 mb-3 uppercase tracking-wider text-xs">
-              Quick Links
-            </h3>
-            <ul className="space-y-1.5 text-sm text-slate-600">
-              <li>
-                <Link href="/meals" className="hover:text-orange-600 transition-colors">
-                  Browse Meals
-                </Link>
-              </li>
-              <li>
-                <Link href="/providers" className="hover:text-orange-600 transition-colors">
-                  Our Providers
-                </Link>
-              </li>
-              <li>
-                <Link href="/#how-it-works" className="hover:text-orange-600 transition-colors">
-                  How it Works
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 3: Support */}
-          <div className="flex flex-col items-center md:items-start">
-            <h3 className="font-semibold text-slate-900 mb-3 uppercase tracking-wider text-xs">
-              Support
-            </h3>
-            <ul className="space-y-1.5 text-sm text-slate-600">
-              <li>
-                <Link href="#" className="hover:text-orange-600 transition-colors">
-                  Help Center
-                </Link>
-              </li>
-              <li>
-                <Link href="#" className="hover:text-orange-600 transition-colors">
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link href="#" className="hover:text-orange-600 transition-colors">
-                  Terms of Service
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 4: Newsletter */}
-          <div className="flex flex-col items-center md:items-start">
-            <h3 className="font-semibold text-slate-900 mb-3 uppercase tracking-wider text-xs">
-              Stay Updated
-            </h3>
-            <div className="flex gap-2 mt-2 w-full max-w-xs md:max-w-none">
-              <input
-                type="email"
-                placeholder="Email"
-                className="bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-sm w-full focus:outline-none focus:ring-1 focus:ring-orange-500"
-              />
-              <button className="bg-orange-600 text-white px-4 py-1.5 rounded-lg text-sm font-bold hover:bg-orange-700 transition">
-                Join
-              </button>
+            {/* Contact Details */}
+            <div className="space-y-3 text-[14px] text-gray-700 font-medium">
+              <div className="flex items-center gap-3">
+                <div className="w-7 h-7 rounded-full bg-gray-200/70 flex items-center justify-center text-gray-600">
+                  <Phone className="w-3.5 h-3.5" />
+                </div>
+                <span>+880 1800 000000</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="w-7 h-7 rounded-full bg-gray-200/70 flex items-center justify-center text-gray-600">
+                  <Mail className="w-3.5 h-3.5" />
+                </div>
+                <span>support@toxci.com</span>
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Bottom Section */}
-        <div className="mt-10 pt-6 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4">
-          <div className="text-center md:text-left flex flex-col items-center md:items-start">
-            <p className="text-xs text-slate-500 font-medium">
-              © {new Date().getFullYear()} FoodHub Inc. All rights reserved.
-            </p>
-            <p className="text-[11px] text-slate-400 mt-0.5 flex items-center justify-center md:justify-start gap-1">
-              Designed & Developed by
-              <a
-                href="https://www.facebook.com/RxUnknownCreations7"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-bold text-slate-600 hover:text-orange-600 transition-colors"
-              >
-                Rayhan
-              </a>
-              <Heart className="h-3 w-3 text-red-500 fill-red-500" />
-            </p>
+          {/* Product Links */}
+          <div className="lg:col-span-2 lg:col-start-6">
+            <h4 className="text-[16px] font-bold text-slate-900 mb-5">Product</h4>
+            <ul className="space-y-3 text-[14px] text-gray-600 font-normal">
+              <li><Link href="/analytics" className="hover:text-slate-900 transition-colors">Analytics</Link></li>
+              <li><Link href="/integrations" className="hover:text-slate-900 transition-colors">Integrations</Link></li>
+              <li><Link href="/automation" className="hover:text-slate-900 transition-colors">Automation</Link></li>
+              <li><Link href="/pricing" className="hover:text-slate-900 transition-colors">Pricing plans</Link></li>
+              <li><Link href="/docs" className="hover:text-slate-900 transition-colors">Documentations</Link></li>
+            </ul>
           </div>
 
-          {/* Social Links */}
-          <div className="flex space-x-5 text-slate-400">
-            <Link href="https://www.facebook.com/RxUnknownCreations7" className="hover:text-orange-600 transition-colors">
-              <Facebook className="h-4 w-4" />
+          {/* Company Links */}
+          <div className="lg:col-span-2 lg:col-start-9">
+            <h4 className="text-[16px] font-bold text-slate-900 mb-5">Company</h4>
+            <ul className="space-y-3 text-[14px] text-gray-600 font-normal">
+              <li><Link href="/blog" className="hover:text-slate-900 transition-colors">Blog</Link></li>
+              <li><Link href="/guides" className="hover:text-slate-900 transition-colors">Guides</Link></li>
+              <li><Link href="/faq" className="hover:text-slate-900 transition-colors">Faq&apos;s</Link></li>
+              <li><Link href="/contact" className="hover:text-slate-900 transition-colors">Contact</Link></li>
+            </ul>
+          </div>
+
+          {/* Resource Links */}
+          <div className="lg:col-span-2 lg:col-start-11">
+            <h4 className="text-[16px] font-bold text-slate-900 mb-5">Resource</h4>
+            <ul className="space-y-3 text-[14px] text-gray-600 font-normal">
+              <li><Link href="/docs" className="hover:text-slate-900 transition-colors">Getting Started</Link></li>
+              <li><Link href="/guides" className="hover:text-slate-900 transition-colors">Tutorials</Link></li>
+              <li><Link href="/faq" className="hover:text-slate-900 transition-colors">Help Center</Link></li>
+              <li><Link href="/demo" className="hover:text-slate-900 transition-colors">Get Demo</Link></li>
+            </ul>
+          </div>
+
+        </div>
+
+        {/* Bottom Bar Section */}
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-gray-200/50">
+          <p className="text-[13px] text-gray-500 font-normal">
+            Full Copyright & Design By <span className="font-semibold text-gray-700">@RAYHAN</span> - 2026
+          </p>
+
+          {/* Social Icons */}
+          <div className="flex items-center gap-2.5">
+            <Link href="https://facebook.com" target="_blank" className="w-8 h-8 rounded-full bg-white shadow-xs flex items-center justify-center text-gray-700 hover:bg-[#5c46ff] hover:text-white transition-all">
+              <Facebook className="w-4 h-4" />
             </Link>
-            <Link href="https://www.instagram.com/rx__rayhan__7" className="hover:text-orange-600 transition-colors">
-              <Instagram className="h-4 w-4" />
+            <Link href="https://twitter.com" target="_blank" className="w-8 h-8 rounded-full bg-white shadow-xs flex items-center justify-center text-gray-700 hover:bg-[#5c46ff] hover:text-white transition-all font-bold text-xs">
+              v
             </Link>
-            <Link href="https://github.com/rayhan798" className="hover:text-orange-600 transition-colors">
-              <Github className="h-4 w-4" />
+            <Link href="https://twitter.com" target="_blank" className="w-8 h-8 rounded-full bg-white shadow-xs flex items-center justify-center text-gray-700 hover:bg-[#5c46ff] hover:text-white transition-all">
+              <Twitter className="w-4 h-4" />
+            </Link>
+            <Link href="https://linkedin.com" target="_blank" className="w-8 h-8 rounded-full bg-white shadow-xs flex items-center justify-center text-gray-700 hover:bg-[#5c46ff] hover:text-white transition-all">
+              <Linkedin className="w-4 h-4" />
             </Link>
           </div>
         </div>
+
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

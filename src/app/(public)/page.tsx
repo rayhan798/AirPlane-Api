@@ -1,15 +1,27 @@
 import Hero from "@/components/home/Hero";
-import Categories from "@/components/home/Categories";
-import FeaturedMeals from "@/components/home/FeaturedMeals";
-import HowItWorks from "@/components/home/HowItWorks"; 
+import Logo from "@/components/home/LogoMarquee";
+import Features from "@/components/home/HowItWorks";
+import DashboardFeatures from "@/components/home/DashboardFeaturesGrid";
+import CardSlider from "@/components/home/TestimonialSlider";
+import PricingCard from "@/components/home/PricingSection";
+import Integrations from "@/components/home/IntegrationsSection";
+import Faq from "@/components/home/FaqSection";
+import Banner from "@/components/home/BannerSection";
+ 
 
 export default async function HomePage() {
   return (
     <>
       <Hero />
-      <HowItWorks /> 
-      <Categories />
-      <FeaturedMeals />
+      <Logo />
+      <Features />
+      <DashboardFeatures />
+      <CardSlider />
+      <PricingCard />
+      <Integrations />
+      <Faq />
+      <Banner />
+  
     </>
   );
 }

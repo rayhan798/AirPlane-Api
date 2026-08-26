@@ -3,104 +3,106 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { UtensilsCrossed, ArrowLeft, Home } from "lucide-react";
+import { Rocket, ArrowLeft, Home, Compass } from "lucide-react";
 import { useRouter } from "next/navigation"; 
 
 export default function NotFound() {
   const router = useRouter();
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-4 text-center overflow-hidden">
+    <div className="min-h-screen bg-[#f8f9fa] flex flex-col items-center justify-center p-4 text-center overflow-hidden font-sans relative">
       
+      {/* Background Decorative Glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-indigo-100 rounded-full blur-3xl pointer-events-none opacity-60" />
+
       {/* Floating Icon Animation */}
       <motion.div
         initial={{ y: 0 }}
-        animate={{ y: [-20, 0, -20] }}
+        animate={{ y: [-15, 0, -15] }}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-        className="relative mb-8"
+        className="relative mb-6 z-10"
       >
-        <div className="h-32 w-32 bg-orange-100 rounded-full flex items-center justify-center shadow-xl shadow-orange-100/50 border-4 border-white">
-          <UtensilsCrossed className="h-16 w-16 text-orange-600" />
+        <div className="h-28 w-28 bg-white border border-gray-200/80 rounded-[36px] flex items-center justify-center shadow-xl relative">
+          <Compass className="h-14 w-14 text-[#5f3df0]" />
         </div>
         
-        {/* Animated decorative sparks */}
+        {/* Animated Rocket Badge */}
         <motion.div 
-          animate={{ scale: [1, 1.5, 1], opacity: [0.5, 1, 0.5] }}
+          animate={{ scale: [1, 1.2, 1] }}
           transition={{ duration: 2, repeat: Infinity }}
-          className="absolute -top-1 -right-1 h-5 w-5 bg-orange-500 rounded-full border-2 border-white"
-        />
-        <motion.div 
-          animate={{ scale: [1, 1.3, 1], opacity: [0.3, 0.8, 0.3] }}
-          transition={{ duration: 3, repeat: Infinity, delay: 0.5 }}
-          className="absolute bottom-2 -left-2 h-4 w-4 bg-orange-300 rounded-full border-2 border-white"
-        />
+          className="absolute -top-2 -right-2 bg-[#5f3df0] text-white p-2.5 rounded-full shadow-lg flex items-center justify-center"
+        >
+          <Rocket className="h-4 w-4" />
+        </motion.div>
       </motion.div>
 
-      {/* 404 Text Animation with subtle pulse */}
+      {/* 404 Text Animation */}
       <motion.h1
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="text-[10rem] md:text-[12rem] font-black text-slate-200/60 select-none leading-none"
+        className="text-[9rem] md:text-[11rem] font-black text-slate-200/70 select-none leading-none relative z-0"
       >
         404
       </motion.h1>
 
       {/* Content Section */}
-      <div className="relative -mt-16 md:-mt-20 space-y-4 px-2">
+      <div className="relative -mt-14 md:-mt-16 space-y-2 px-2 z-10">
         <motion.h2
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight"
+          className="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight"
         >
-          Oops! Hungry for a dead link?
+          Lost in space?
         </motion.h2>
         
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="text-slate-500 max-w-md mx-auto text-lg leading-relaxed"
+          className="text-gray-500 max-w-sm mx-auto text-sm md:text-base leading-relaxed"
         >
-          This page seems to have been removed from our menu. Let&apos;s get you back to something delicious!
+          The page you are looking for doesn&apos;t exist or has been moved. Let&apos;s get you back on track!
         </motion.p>
       </div>
 
-      {/* Action Buttons */}
+    {/* Action Buttons */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.4 }}
-        className="mt-10 flex flex-col sm:flex-row gap-4 items-center"
+        className="mt-8 flex flex-col sm:flex-row gap-3 items-center justify-center w-full max-w-md z-10"
       >
         <Button
           asChild
-          size="lg"
-          className="bg-orange-600 hover:bg-orange-700 text-white px-10 rounded-2xl font-bold shadow-lg shadow-orange-200 transition-all hover:scale-105 active:scale-95 flex items-center h-12"
+          className="w-full sm:w-1/2 bg-[#0d0f17] hover:bg-black text-white font-medium py-3.5 h-auto rounded-full shadow-md transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer text-sm"
         >
           <Link href="/">
-            <Home className="mr-2 h-5 w-5" /> Back to Home
+            <Home className="h-4 w-4" />
+            <span>Back to Home</span>
           </Link>
         </Button>
         
         <Button
           variant="outline"
-          size="lg"
-          onClick={() => router.back()} // useRouter.back() 
-          className="rounded-2xl px-10 border-slate-200 hover:bg-slate-100 transition-all hover:scale-105 active:scale-95 h-12 flex items-center"
+          onClick={() => router.back()}
+          className="w-full sm:w-1/2 h-11 rounded-full border-gray-200 bg-white hover:bg-gray-50 text-slate-700 font-medium flex items-center justify-center gap-2 transition-all shadow-sm cursor-pointer text-sm"
         >
-          <ArrowLeft className="mr-2 h-5 w-5" /> Go Back
+          <ArrowLeft className="h-4 w-4" />
+          <span>Go Back</span>
         </Button>
       </motion.div>
 
       {/* Subtle background branding */}
       <motion.div
         initial={{ opacity: 0 }}
-        animate={{ opacity: 0.4 }}
-        transition={{ delay: 0.8 }}
-        className="absolute bottom-10 flex items-center gap-2 select-none"
+        animate={{ opacity: 0.6 }}
+        transition={{ delay: 0.6 }}
+        className="absolute bottom-6 flex items-center gap-2 select-none z-10"
       >
-        <span className="font-black tracking-tighter text-2xl text-slate-400">Food<span className="text-orange-500">Hub</span></span>
+        <span className="font-bold tracking-tight text-lg text-slate-400">
+          to<span className="text-[#5f3df0]">xci</span>
+        </span>
       </motion.div>
     </div>
   );

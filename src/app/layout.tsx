@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "FoodHub",
+  title: "toxci",
   description: "Your favorite food delivery app",
 };
 
